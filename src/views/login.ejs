@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <%- include("partials/navbar") %>
+
+    <main class="container main-content">
+      <section class="card auth-card">
+        <h1>Login</h1>
+        <% if (error) { %>
+          <p class="error"><%= error %></p>
+        <% } %>
+        <form action="/login" method="POST" class="form-stack">
+          <label for="email">Email</label>
+          <input id="email" type="email" name="email" required />
+
+          <label for="password">Password</label>
+          <input id="password" type="password" name="password" required />
+
+          <button type="submit">Login</button>
+        </form>
+        <p>
+          No account?
+          <a href="/register">Register here</a>
+        </p>
+      </section>
+    </main>
+
+    <%- include("partials/footer") %>
+  </body>
+</html>

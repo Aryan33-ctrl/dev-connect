@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Create Post</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <%- include("partials/navbar") %>
+
+    <main class="container main-content">
+      <section class="card">
+        <h1>Create New Post</h1>
+        <% if (error) { %>
+          <p class="error"><%= error %></p>
+        <% } %>
+        <form action="/posts" method="POST" class="form-stack">
+          <label for="title">Title</label>
+          <input id="title" type="text" name="title" required />
+
+          <label for="content">Content</label>
+          <textarea id="content" name="content" rows="10" required></textarea>
+
+          <button type="submit">Publish Post</button>
+        </form>
+      </section>
+    </main>
+
+    <%- include("partials/footer") %>
+  </body>
+</html>

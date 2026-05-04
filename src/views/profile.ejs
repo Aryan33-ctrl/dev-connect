@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Profile</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <%- include("partials/navbar") %>
+
+    <main class="container main-content">
+      <section class="card">
+        <h1>Your Profile</h1>
+        <p><strong>Name:</strong> <%= user.name %></p>
+        <p><strong>Email:</strong> <%= user.email %></p>
+
+        <% if (success) { %>
+          <p class="success"><%= success %></p>
+        <% } %>
+
+        <% if (error) { %>
+          <p class="error"><%= error %></p>
+        <% } %>
+
+        <form action="/profile/bio" method="POST" class="form-stack">
+          <label for="bio">Bio</label>
+          <textarea id="bio" name="bio" rows="5" placeholder="Write a short bio"><%= user.bio || "" %></textarea>
+          <button type="submit">Update Bio</button>
+        </form>
+      </section>
+    </main>
+
+    <%- include("partials/footer") %>
+  </body>
+</html>

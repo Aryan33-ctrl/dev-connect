@@ -1,0 +1,170 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f4f4;
+  color: #222;
+}
+
+.container {
+  width: min(900px, 92%);
+  margin: 0 auto;
+}
+
+.main-content {
+  padding: 24px 0;
+  min-height: calc(100vh - 120px);
+}
+
+.navbar {
+  background: #fff;
+  border-bottom: 1px solid #ddd;
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+}
+
+.brand {
+  text-decoration: none;
+  font-weight: bold;
+  color: #222;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #333;
+}
+
+.inline-form {
+  margin: 0;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.auth-card {
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.form-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+input,
+textarea,
+button {
+  font: inherit;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+button {
+  cursor: pointer;
+  background: #111;
+  color: #fff;
+  border: none;
+}
+
+button:hover {
+  background: #000;
+}
+
+.post-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.btn-link {
+  text-decoration: none;
+  padding: 8px 12px;
+  border: 1px solid #111;
+  border-radius: 6px;
+  color: #111;
+}
+
+.meta {
+  color: #666;
+  font-size: 14px;
+}
+
+.post-content {
+  white-space: pre-wrap;
+}
+
+.social-actions {
+  margin-top: 12px;
+}
+
+.comment-item {
+  border: 1px solid #e5e5e5;
+  border-radius: 6px;
+  padding: 10px;
+  margin-top: 10px;
+}
+
+.error {
+  color: #b00020;
+}
+
+.success {
+  color: #0a7a0a;
+}
+
+.danger-zone {
+  margin-top: 12px;
+}
+
+button.danger {
+  background: #b00020;
+}
+
+button.small {
+  padding: 6px 10px;
+  font-size: 13px;
+}
+
+.footer {
+  background: #fff;
+  border-top: 1px solid #ddd;
+  padding: 12px 0;
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .nav-inner,
+  .page-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

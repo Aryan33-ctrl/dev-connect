@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <%- include("partials/navbar") %>
+
+    <main class="container main-content">
+      <section class="card auth-card">
+        <h1>Register</h1>
+        <% if (error) { %>
+          <p class="error"><%= error %></p>
+        <% } %>
+        <form action="/register" method="POST" class="form-stack">
+          <label for="name">Name</label>
+          <input id="name" type="text" name="name" required />
+
+          <label for="email">Email</label>
+          <input id="email" type="email" name="email" required />
+
+          <label for="password">Password</label>
+          <input id="password" type="password" name="password" required />
+
+          <button type="submit">Create Account</button>
+        </form>
+        <p>
+          Already have an account?
+          <a href="/login">Login here</a>
+        </p>
+      </section>
+    </main>
+
+    <%- include("partials/footer") %>
+  </body>
+</html>

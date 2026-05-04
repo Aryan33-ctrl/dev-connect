@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= post.title %></title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <%- include("partials/navbar") %>
+
+    <main class="container main-content">
+      <article class="card">
+        <h1><%= post.title %></h1>
+        <p class="meta">By <%= post.author ? post.author.name : "Unknown" %></p>
+        <p class="post-content"><%= post.content %></p>
+
+        <section class="social-actions">
+          <form action="/posts/<%= post._id %>/like" method="POST">
+            <button type="submit"><%= likedByCurrentUser ? "Unlike" : "Like" %> (<%= post.likes.length %>)</button>
+          </form>
+        </section>
+      </article>
+
+      <section class="card">
+        <h2>Comments (<%= post.comments.length %>)</h2>
+
+        <% if (error) { %>
+          <p class="error"><%= error %></p>
+        <% } %>
+
+        <form action="/posts/<%= post._id %>/comments" method="POST" class="form-stack">
+          <label for="commentText">Add a comment</label>
+          <textarea id="commentText" name="text" rows="4" required></textarea>
+          <button type="submit">Post Comment</button>
+        </form>
+
+        <% if (post.comments.length === 0) { %>
+          <p class="meta">No comments yet.</p>
+        <% } %>
+
+        <% post.comments.forEach((comment) => { %>
+          <article class="comment-item">
+            <p>
+              <strong><%= comment.user ? comment.user.name : "User" %>:</strong>
+              <%= comment.text %>
+            </p>
+
+            <% if (comment.user && (comment.user._id.toString() === currentUser.id || isOwner)) { %>
+              <form action="/posts/<%= post._id %>/comments/<%= comment._id %>?_method=DELETE" method="POST">
+                <button type="submit" class="danger small">Delete Comment</button>
+              </form>
+            <% } %>
+          </article>
+        <% }) %>
+      </section>
+
+      <% if (isOwner) { %>
+        <section class="card">
+          <h2>Edit Your Post</h2>
+          <% if (error) { %>
+            <p class="error"><%= error %></p>
+          <% } %>
+          <form action="/posts/<%= post._id %>?_method=PUT" method="POST" class="form-stack">
+            <label for="title">Title</label>
+            <input id="title" type="text" name="title" value="<%= post.title %>" required />
+
+            <label for="content">Content</label>
+            <textarea id="content" name="content" rows="10" required><%= post.content %></textarea>
+
+            <button type="submit">Update Post</button>
+          </form>
+
+          <form action="/posts/<%= post._id %>?_method=DELETE" method="POST" class="danger-zone">
+            <button type="submit" class="danger">Delete Post</button>
+          </form>
+        </section>
+      <% } %>
+    </main>
+
+    <%- include("partials/footer") %>
+  </body>
+</html>
